@@ -23,8 +23,7 @@ namespace MetaTaxAssign
         private bool isGood = false;
         private bool hasBeenAdded = false;
         private string scienceName = "";
-        private node parent = null;
-        
+        private node parent = null;        
         private string ScientificName="";
         private string Synonym = "";
         private string Acronym = "";
@@ -35,7 +34,6 @@ namespace MetaTaxAssign
         private string Genbank_synonym = "";
         private string Genbank_acronym = "";
         private string Genbank_anamorph = "";
-
         
 
         public node(string line)
@@ -116,6 +114,17 @@ namespace MetaTaxAssign
             else if (string.IsNullOrEmpty(Genbank_anamorph) == false)
             { return Genbank_anamorph; }
             else { return "_"; }
+        }
+
+        public string getClearName()
+        {
+            string name = getName();
+            if (name.Contains("(") == true)
+            {
+                int index = name.IndexOf("(");
+                name = name.Substring(0, index).Trim();
+            }
+            return name;
         }
 
         private void setNameDegenerate(leaf l)

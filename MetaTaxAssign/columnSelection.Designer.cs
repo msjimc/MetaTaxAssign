@@ -30,6 +30,10 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(columnSelection));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.label9 = new System.Windows.Forms.Label();
+            this.rdoNCBITaxonomicID = new System.Windows.Forms.RadioButton();
+            this.rdoSpeciesName = new System.Windows.Forms.RadioButton();
+            this.chkNCBIClassification = new System.Windows.Forms.CheckBox();
             this.chkIgnoreNones = new System.Windows.Forms.CheckBox();
             this.chkReverseOrder = new System.Windows.Forms.CheckBox();
             this.chkCombinefields = new System.Windows.Forms.CheckBox();
@@ -55,7 +59,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.btnAccept = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
-            this.chkNCBIClassification = new System.Windows.Forms.CheckBox();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudSecondSecondColumn)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudSecondFirstColumn)).BeginInit();
@@ -68,6 +71,9 @@
             this.groupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBox1.Controls.Add(this.label9);
+            this.groupBox1.Controls.Add(this.rdoNCBITaxonomicID);
+            this.groupBox1.Controls.Add(this.rdoSpeciesName);
             this.groupBox1.Controls.Add(this.chkNCBIClassification);
             this.groupBox1.Controls.Add(this.chkIgnoreNones);
             this.groupBox1.Controls.Add(this.chkReverseOrder);
@@ -95,10 +101,55 @@
             this.groupBox1.Location = new System.Drawing.Point(12, 12);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox1.Size = new System.Drawing.Size(611, 448);
+            this.groupBox1.Size = new System.Drawing.Size(611, 474);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Name field select";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(6, 268);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(102, 13);
+            this.label9.TabIndex = 26;
+            this.label9.Text = "The selected text is:";
+            // 
+            // rdoNCBITaxonomicID
+            // 
+            this.rdoNCBITaxonomicID.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.rdoNCBITaxonomicID.AutoSize = true;
+            this.rdoNCBITaxonomicID.Location = new System.Drawing.Point(490, 266);
+            this.rdoNCBITaxonomicID.Name = "rdoNCBITaxonomicID";
+            this.rdoNCBITaxonomicID.Size = new System.Drawing.Size(115, 17);
+            this.rdoNCBITaxonomicID.TabIndex = 25;
+            this.rdoNCBITaxonomicID.Text = "NCBI taxonomic ID";
+            this.rdoNCBITaxonomicID.UseVisualStyleBackColor = true;
+            this.rdoNCBITaxonomicID.CheckedChanged += new System.EventHandler(this.rdoNCBITaxonomicID_CheckedChanged);
+            // 
+            // rdoSpeciesName
+            // 
+            this.rdoSpeciesName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.rdoSpeciesName.AutoSize = true;
+            this.rdoSpeciesName.Location = new System.Drawing.Point(378, 266);
+            this.rdoSpeciesName.Name = "rdoSpeciesName";
+            this.rdoSpeciesName.Size = new System.Drawing.Size(106, 17);
+            this.rdoSpeciesName.TabIndex = 24;
+            this.rdoSpeciesName.Text = "Taxonomic name";
+            this.rdoSpeciesName.UseVisualStyleBackColor = true;
+            this.rdoSpeciesName.CheckedChanged += new System.EventHandler(this.rdoSpeciesName_CheckedChanged);
+            // 
+            // chkNCBIClassification
+            // 
+            this.chkNCBIClassification.AutoSize = true;
+            this.chkNCBIClassification.Checked = true;
+            this.chkNCBIClassification.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkNCBIClassification.Location = new System.Drawing.Point(9, 189);
+            this.chkNCBIClassification.Name = "chkNCBIClassification";
+            this.chkNCBIClassification.Size = new System.Drawing.Size(137, 17);
+            this.chkNCBIClassification.TabIndex = 23;
+            this.chkNCBIClassification.Text = "Remove NCBI classifier";
+            this.chkNCBIClassification.UseVisualStyleBackColor = true;
             // 
             // chkIgnoreNones
             // 
@@ -115,7 +166,7 @@
             // chkReverseOrder
             // 
             this.chkReverseOrder.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.chkReverseOrder.Location = new System.Drawing.Point(9, 243);
+            this.chkReverseOrder.Location = new System.Drawing.Point(6, 243);
             this.chkReverseOrder.Name = "chkReverseOrder";
             this.chkReverseOrder.Size = new System.Drawing.Size(600, 17);
             this.chkReverseOrder.TabIndex = 15;
@@ -127,7 +178,7 @@
             // chkCombinefields
             // 
             this.chkCombinefields.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.chkCombinefields.Location = new System.Drawing.Point(9, 212);
+            this.chkCombinefields.Location = new System.Drawing.Point(6, 212);
             this.chkCombinefields.Name = "chkCombinefields";
             this.chkCombinefields.Size = new System.Drawing.Size(600, 25);
             this.chkCombinefields.TabIndex = 14;
@@ -139,7 +190,7 @@
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(5, 379);
+            this.label8.Location = new System.Drawing.Point(6, 391);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(88, 13);
             this.label8.TabIndex = 21;
@@ -148,7 +199,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(6, 309);
+            this.label7.Location = new System.Drawing.Point(6, 321);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(68, 13);
             this.label7.TabIndex = 19;
@@ -158,7 +209,7 @@
             // 
             this.txtLine.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtLine.Location = new System.Drawing.Point(9, 325);
+            this.txtLine.Location = new System.Drawing.Point(9, 337);
             this.txtLine.Multiline = true;
             this.txtLine.Name = "txtLine";
             this.txtLine.Size = new System.Drawing.Size(596, 51);
@@ -167,7 +218,7 @@
             // btnNext
             // 
             this.btnNext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnNext.Location = new System.Drawing.Point(530, 268);
+            this.btnNext.Location = new System.Drawing.Point(530, 296);
             this.btnNext.Margin = new System.Windows.Forms.Padding(2);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(75, 23);
@@ -179,7 +230,7 @@
             // btnPervious
             // 
             this.btnPervious.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnPervious.Location = new System.Drawing.Point(451, 268);
+            this.btnPervious.Location = new System.Drawing.Point(451, 296);
             this.btnPervious.Margin = new System.Windows.Forms.Padding(2);
             this.btnPervious.Name = "btnPervious";
             this.btnPervious.Size = new System.Drawing.Size(75, 23);
@@ -192,7 +243,7 @@
             // 
             this.label6.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.label6.Location = new System.Drawing.Point(6, 268);
+            this.label6.Location = new System.Drawing.Point(6, 289);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(434, 30);
             this.label6.TabIndex = 16;
@@ -204,10 +255,10 @@
             this.txtSelected.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtSelected.Location = new System.Drawing.Point(9, 395);
+            this.txtSelected.Location = new System.Drawing.Point(9, 407);
             this.txtSelected.Multiline = true;
             this.txtSelected.Name = "txtSelected";
-            this.txtSelected.Size = new System.Drawing.Size(596, 48);
+            this.txtSelected.Size = new System.Drawing.Size(596, 62);
             this.txtSelected.TabIndex = 22;
             this.txtSelected.TextChanged += new System.EventHandler(this.txtSelected_TextChanged);
             // 
@@ -411,7 +462,8 @@
             // 
             this.btnAccept.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnAccept.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.btnAccept.Location = new System.Drawing.Point(463, 465);
+            this.btnAccept.Enabled = false;
+            this.btnAccept.Location = new System.Drawing.Point(463, 491);
             this.btnAccept.Margin = new System.Windows.Forms.Padding(2);
             this.btnAccept.Name = "btnAccept";
             this.btnAccept.Size = new System.Drawing.Size(75, 23);
@@ -424,7 +476,7 @@
             // 
             this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancel.Location = new System.Drawing.Point(542, 465);
+            this.btnCancel.Location = new System.Drawing.Point(542, 491);
             this.btnCancel.Margin = new System.Windows.Forms.Padding(2);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
@@ -432,23 +484,11 @@
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
-            // chkNCBIClassification
-            // 
-            this.chkNCBIClassification.AutoSize = true;
-            this.chkNCBIClassification.Checked = true;
-            this.chkNCBIClassification.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkNCBIClassification.Location = new System.Drawing.Point(14, 190);
-            this.chkNCBIClassification.Name = "chkNCBIClassification";
-            this.chkNCBIClassification.Size = new System.Drawing.Size(137, 17);
-            this.chkNCBIClassification.TabIndex = 23;
-            this.chkNCBIClassification.Text = "Remove NCBI classifier";
-            this.chkNCBIClassification.UseVisualStyleBackColor = true;
-            // 
             // columnSelection
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(635, 502);
+            this.ClientSize = new System.Drawing.Size(635, 528);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnAccept);
             this.Controls.Add(this.groupBox1);
@@ -497,5 +537,8 @@
         private System.Windows.Forms.CheckBox chkReverseOrder;
         private System.Windows.Forms.CheckBox chkIgnoreNones;
         private System.Windows.Forms.CheckBox chkNCBIClassification;
+        private System.Windows.Forms.RadioButton rdoNCBITaxonomicID;
+        private System.Windows.Forms.RadioButton rdoSpeciesName;
+        private System.Windows.Forms.Label label9;
     }
 }

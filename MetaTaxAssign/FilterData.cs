@@ -288,9 +288,16 @@ namespace MetaTaxAssign
 
         }
 
-        private void btnSwithcNames_Click(object sender, EventArgs e)
+        private void btnQuality_Click(object sender, EventArgs e)
         {
-
+            AlignmentQuality aq = new AlignmentQuality(this, headers, data, cboDataStart.SelectedIndex, cboDataEnd.SelectedIndex);
+            if (aq.ShowDialog() == DialogResult.OK)
+            {
+                data = aq.FilteredData;
+                headers = aq.Headers;
+                setComboboxes();
+                btnSave.Enabled = true;
+            }
         }
     }
-}
+}            

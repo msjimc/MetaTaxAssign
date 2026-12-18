@@ -56,6 +56,8 @@
             this.lblBlast = new System.Windows.Forms.Label();
             this.btnList = new System.Windows.Forms.Button();
             this.label3 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.btnQuality = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.gbTasks.SuspendLayout();
             this.SuspendLayout();
@@ -177,7 +179,7 @@
             // btnClose
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnClose.Location = new System.Drawing.Point(12, 374);
+            this.btnClose.Location = new System.Drawing.Point(12, 407);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(75, 23);
             this.btnClose.TabIndex = 4;
@@ -190,6 +192,8 @@
             this.gbTasks.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.gbTasks.Controls.Add(this.btnQuality);
+            this.gbTasks.Controls.Add(this.label10);
             this.gbTasks.Controls.Add(this.label9);
             this.gbTasks.Controls.Add(this.btnRename);
             this.gbTasks.Controls.Add(this.btnRemoveColumns);
@@ -206,7 +210,7 @@
             this.gbTasks.Controls.Add(this.label3);
             this.gbTasks.Location = new System.Drawing.Point(12, 143);
             this.gbTasks.Name = "gbTasks";
-            this.gbTasks.Size = new System.Drawing.Size(540, 223);
+            this.gbTasks.Size = new System.Drawing.Size(540, 256);
             this.gbTasks.TabIndex = 1;
             this.gbTasks.TabStop = false;
             this.gbTasks.Text = "Tasks";
@@ -214,7 +218,7 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(7, 196);
+            this.label9.Location = new System.Drawing.Point(6, 227);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(125, 13);
             this.label9.TabIndex = 13;
@@ -223,7 +227,7 @@
             // btnRename
             // 
             this.btnRename.Enabled = false;
-            this.btnRename.Location = new System.Drawing.Point(459, 191);
+            this.btnRename.Location = new System.Drawing.Point(459, 222);
             this.btnRename.Name = "btnRename";
             this.btnRename.Size = new System.Drawing.Size(75, 23);
             this.btnRename.TabIndex = 12;
@@ -234,7 +238,7 @@
             // btnRemoveColumns
             // 
             this.btnRemoveColumns.Enabled = false;
-            this.btnRemoveColumns.Location = new System.Drawing.Point(459, 162);
+            this.btnRemoveColumns.Location = new System.Drawing.Point(459, 193);
             this.btnRemoveColumns.Name = "btnRemoveColumns";
             this.btnRemoveColumns.Size = new System.Drawing.Size(75, 23);
             this.btnRemoveColumns.TabIndex = 11;
@@ -245,7 +249,7 @@
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(7, 167);
+            this.label8.Location = new System.Drawing.Point(7, 198);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(333, 13);
             this.label8.TabIndex = 10;
@@ -254,7 +258,7 @@
             // btnAppend
             // 
             this.btnAppend.Enabled = false;
-            this.btnAppend.Location = new System.Drawing.Point(459, 133);
+            this.btnAppend.Location = new System.Drawing.Point(459, 164);
             this.btnAppend.Name = "btnAppend";
             this.btnAppend.Size = new System.Drawing.Size(75, 23);
             this.btnAppend.TabIndex = 9;
@@ -265,7 +269,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(7, 138);
+            this.label2.Location = new System.Drawing.Point(6, 169);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(316, 13);
             this.label2.TabIndex = 8;
@@ -274,7 +278,7 @@
             // btnCombine
             // 
             this.btnCombine.Enabled = false;
-            this.btnCombine.Location = new System.Drawing.Point(459, 106);
+            this.btnCombine.Location = new System.Drawing.Point(459, 135);
             this.btnCombine.Name = "btnCombine";
             this.btnCombine.Size = new System.Drawing.Size(75, 23);
             this.btnCombine.TabIndex = 7;
@@ -285,7 +289,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(6, 111);
+            this.label4.Location = new System.Drawing.Point(6, 140);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(320, 13);
             this.label4.TabIndex = 6;
@@ -294,7 +298,7 @@
             // btnCounts
             // 
             this.btnCounts.Enabled = false;
-            this.btnCounts.Location = new System.Drawing.Point(457, 77);
+            this.btnCounts.Location = new System.Drawing.Point(457, 106);
             this.btnCounts.Name = "btnCounts";
             this.btnCounts.Size = new System.Drawing.Size(75, 23);
             this.btnCounts.TabIndex = 5;
@@ -305,7 +309,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(6, 82);
+            this.label7.Location = new System.Drawing.Point(6, 111);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(302, 13);
             this.label7.TabIndex = 4;
@@ -351,11 +355,30 @@
             this.label3.TabIndex = 0;
             this.label3.Text = "To filter species by a list of taxonomic names press \'Names\'";
             // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Location = new System.Drawing.Point(6, 82);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(275, 13);
+            this.label10.TabIndex = 14;
+            this.label10.Text = "To filter by the Blast hit\'s alignment quality press \"Quality\"";
+            // 
+            // btnQuality
+            // 
+            this.btnQuality.Location = new System.Drawing.Point(457, 77);
+            this.btnQuality.Name = "btnQuality";
+            this.btnQuality.Size = new System.Drawing.Size(75, 23);
+            this.btnQuality.TabIndex = 15;
+            this.btnQuality.Text = "Quality";
+            this.btnQuality.UseVisualStyleBackColor = true;
+            this.btnQuality.Click += new System.EventHandler(this.btnQuality_Click);
+            // 
             // FilterData
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(564, 409);
+            this.ClientSize = new System.Drawing.Size(564, 442);
             this.Controls.Add(this.gbTasks);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.groupBox1);
@@ -401,5 +424,7 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Button btnRename;
+        private System.Windows.Forms.Button btnQuality;
+        private System.Windows.Forms.Label label10;
     }
 }

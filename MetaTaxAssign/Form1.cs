@@ -245,7 +245,7 @@ namespace MetaTaxAssign
                         {
                             answer += "\t" + nodes[leafs[index].getTax_ID].getString();
                         }
-                        else { answer += "No infomation"; }
+                        else { answer += "No information"; }
                         results.Add(answer);
                     }
                     else
@@ -259,7 +259,7 @@ namespace MetaTaxAssign
                             {
                                 answer += firstName + "\t" + nodes[leafs[index1].getTax_ID].getString();
                             }
-                            else { answer += "No infomation"; }
+                            else { answer += "No information"; }
                             results.Add(answer);
                         }
                         else
@@ -310,8 +310,7 @@ namespace MetaTaxAssign
                 if (fs != null) { fs.Close(); }
             }
         }
-
-        
+                
         private bool errorFree = true;
         private void ProcessFile()
         {
@@ -321,20 +320,20 @@ namespace MetaTaxAssign
 
             System.IO.StreamReader fs = null;
             System.IO.StreamWriter fw = null;
+            System.IO.StreamWriter fwUn = null;
             try
             {
                 string line = null;
                 txtData.Clear();
                 string description = "";
 
-
                 fs = new System.IO.StreamReader(filesToProcesss[0]);
                 line = fs.ReadLine();
                 string[] headers = line.Split(fts.FirstDelimitor);
                 fs?.Close();
                 fw = new System.IO.StreamWriter(filesToProcesss[0].Substring(0, filesToProcesss[0].LastIndexOf(".")) + "_annotated.txt");
+                fwUn = new System.IO.StreamWriter(filesToProcesss[0].Substring(0, filesToProcesss[0].LastIndexOf(".")) + "_Unannotated.txt");
                 fw.WriteLine((string.Join("\t", headers) + "\t" + string.Join("\t", order)).Replace("(","").Replace(")",""));
-
                 
                 foreach (string fileToProcesss in filesToProcesss)
                 {
@@ -342,27 +341,66 @@ namespace MetaTaxAssign
                     string taxonomy = string.Join("\t", order);
                     taxonomy = taxonomy.Replace("(", "").Replace(")", "");
                     char delimitor = fts.FirstDelimitor;
-                                       
+
                     while (fs.Peek() > 0)
                     {
-                        
+
                         line = fs.ReadLine().Trim();
                         List<string> words = fts.words(line);
+                        bool found = false;
 
-                        foreach (string word in words)
+                        if (fts.IsTextName == false)
                         {
-                            description = word;
-                            string name = getNameFromDescription(description);
-                            if (string.IsNullOrEmpty(name) == false)
+
+                            foreach (string word in words)
                             {
-                                string returned = GetTaxonomicData(name);
-                                if (returned.Equals("No infomation") == false)
+                                List<string> descriptions = new List<string>();
+                                description = word.Trim();
+                                if (description.Contains(";") == true)
+                                { description = description.Split(';')[0].Trim(); }                                
+
+                                try
                                 {
-                                    fw.WriteLine(fts.BaseLine(line) + delimitor + returned);
-                                    break;
+
+                                    string result = "";
+                                    if (nodes.ContainsKey(Convert.ToInt32(description)) == true)
+                                    { 
+                                        result = nodes[Convert.ToInt32(description)].getClearName();                                         
+                                        if (string.IsNullOrEmpty(result) == false)
+                                        {                                            
+                                            string returned = GetTaxonomicData(result);
+                                            if (returned.Equals("No information") == false)
+                                            {
+                                                fw.WriteLine(fts.BaseLine(line) + delimitor + returned);
+                                                found = true;
+                                                break;
+                                            }
+                                        }
+                                    }                                   
+                                }
+                                catch { }
+                            }
+                        }
+                        else
+                        {
+                            foreach (string word in words)
+                            {
+                                description = word;
+                                string name = getNameFromDescription(description);
+                                if (string.IsNullOrEmpty(name) == false)
+                                {
+                                    string returned = GetTaxonomicData(name);
+                                    if (returned.Equals("No information") == false)
+                                    {
+                                        fw.WriteLine(fts.BaseLine(line) + delimitor + returned);
+                                        found = true;
+                                        break;
+                                    }
                                 }
                             }
                         }
+                        if (found == false)
+                        { fwUn.WriteLine(line); }
                     }
                 }
                 btnCombine.Enabled = true;
@@ -376,6 +414,7 @@ namespace MetaTaxAssign
             {
                 if (fs != null) { fs.Close(); }
                 if (fw != null) { fw.Close(); }
+                if (fwUn != null) { fwUn.Close(); }
             }
         }
 
@@ -411,12 +450,12 @@ namespace MetaTaxAssign
                 if (nodes.ContainsKey(leafs[index].getTax_ID) == true)
                 {
                     string reply = putInConsistentOrder(nodes[leafs[index].getTax_ID].getString());
-                    if (reply.Equals("No infomation") == true)
+                    if (reply.Equals("No information") == true)
                     { answer = reply; }
                     else
                     { answer += reply; }
                 }
-                else { answer += "No infomation"; }
+                else { answer += "No information"; }
             }
             else
             {
@@ -428,16 +467,16 @@ namespace MetaTaxAssign
                     if (nodes.ContainsKey(leafs[index1].getTax_ID) == true)
                     {
                         string reply = putInConsistentOrder(nodes[leafs[index1].getTax_ID].getString());
-                        if (reply.Equals("No infomation") == true)
+                        if (reply.Equals("No information") == true)
                         { answer = reply; }
                         else
                         { answer = firstName + "\t" + reply; }
                     }
-                    else { answer += "No infomation"; }
+                    else { answer += "No information"; }
                 }
                 else
                 {
-                    answer = "No infomation";
+                    answer = "No information";
                 }
             }
 
@@ -447,7 +486,7 @@ namespace MetaTaxAssign
         private string putInConsistentOrder(string currentTaxonomy)
         {
             if (string.IsNullOrEmpty(currentTaxonomy) == true)
-            { return "No infomation"; }
+            { return "No information"; }
 
             try
             {
@@ -474,7 +513,7 @@ namespace MetaTaxAssign
                 return string.Join("\t", final);
             }
             catch
-            { return "No infomation"; }
+            { return "No information"; }
         }
 
         private void btnCombine_Click(object sender, EventArgs e)

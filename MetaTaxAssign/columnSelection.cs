@@ -18,6 +18,7 @@ namespace MetaTaxAssign
         private bool firstSet = false;
         private char second;
         private bool secondSet = false;
+        private bool ID_Name = false;
         private int firstFirstIndex = 1;
         private int firstSecondIndex = 1;
         private int secondFirstIndex = 1;
@@ -57,6 +58,15 @@ namespace MetaTaxAssign
 
         }
 
+
+        private void AcceptButtonActivation()
+        {
+            if (firstSet == true && secondSet == true && ID_Name == true)
+            { btnAccept.Enabled = true; }
+            else
+            { btnAccept.Enabled = false; }
+        }
+
         private void txtFirstSplit_TextChanged(object sender, EventArgs e)
         {
             string value = txtFirstSplit.Text;
@@ -78,6 +88,7 @@ namespace MetaTaxAssign
             else
             { firstSet = false; }
             SplitCurrentLine();
+            AcceptButtonActivation();
         }
 
         private void txtSecondSplit_TextChanged(object sender, EventArgs e)
@@ -101,6 +112,7 @@ namespace MetaTaxAssign
             else
             { secondSet = false; }
             SplitCurrentLine();
+            AcceptButtonActivation();
         }
 
         private void nudFirstFirstColumn_ValueChanged(object sender, EventArgs e)
@@ -399,7 +411,7 @@ namespace MetaTaxAssign
         {
             if (firstSet == true)
             {
-               fieldsToSearch fts = new fieldsToSearch(first, secondSet, second, chkFirstFromEnd.Checked, firstFirstIndex, firstSecondIndex, chkSecondFromEnd.Checked, secondFirstIndex, secondSecondIndex, itemsCount, chkCombinefields.Checked, chkReverseOrder.Checked, chkIgnoreNones.Checked, chkNCBIClassification.Checked);
+               fieldsToSearch fts = new fieldsToSearch(first, secondSet, second, chkFirstFromEnd.Checked, firstFirstIndex, firstSecondIndex, chkSecondFromEnd.Checked, secondFirstIndex, secondSecondIndex, itemsCount, chkCombinefields.Checked, chkReverseOrder.Checked, chkIgnoreNones.Checked, chkNCBIClassification.Checked, rdoSpeciesName.Checked);
                 return fts;
             }
             else
@@ -414,6 +426,16 @@ namespace MetaTaxAssign
         private void btnAccept_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void rdoSpeciesName_CheckedChanged(object sender, EventArgs e)
+        {
+            ID_Name = true;
+        }
+
+        private void rdoNCBITaxonomicID_CheckedChanged(object sender, EventArgs e)
+        {
+            ID_Name = false;
         }
     }
 }

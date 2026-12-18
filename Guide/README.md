@@ -1,6 +1,5 @@
 # Annotating read-count matrices with taxonomic data with ___MetaTaxAssign___
 
-
 ## User Guide
 
 - Main
@@ -28,13 +27,13 @@ However, it expects the first row and first column to contain the data's IDs. __
 ### BLAST hit file
 The BLAST‑hit file may use almost any character‑delimited format, but MetaTaxAssign has been tested primarily with blastn output generated using the -outfmt 5 option, for example:
 
-> blastn -query inputFile.fasta -db databaseName -dust no -outfmt 5 -num_alignments 10 -num_threads 2 > results.xml"
+> blastn -query inputFile.fasta -db databaseName -dust no -outfmt 5 -num_alignments 10 -num_threads 3 > results.xml"
 
 This command formats the data as XML files from which the data is extracted using the Python script in the [folder](../Bash_and_Python_scripts/). This folder contains a number of scripts (Bash and Python) that show how the blastn search could be performed on an HPC using SGE or SLURM.
 
 An alternative command similar to:
 
-> blastn -query inputFile.fasta -db databaseName -dust no -outfmt 6 -num_alignments 10 -num_threads 2 > results.txt
+> blastn -query inputFile.fasta -db databaseName -dust no -outfmt "6 qseqid pident mismatch gapopen length qlen evalue bitscore sacc staxids stitle" -max_target_seqs 10 -num_threads 3 > results.txt
 
 could be used; however, you may need to add column titles to the output files, which can be used when analysing the data.
 

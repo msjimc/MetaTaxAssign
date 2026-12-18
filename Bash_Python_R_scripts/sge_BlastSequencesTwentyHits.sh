@@ -51,12 +51,13 @@ do
 
     txtOut=$saveToo/$fileName"_out.txt"
     echo "Output text file: $txtOut"
-	echo "Fasta name	Percent identities	Mismatches	Gaps	Alignment length	Query length	e Value	BitScore	Hit accession id	Hit description" > "$txtOut"
-    if [ -f "$xmlOut" ]; then
+	
+    if [ -f "$txtOut" ]; then
         echo "Already processed"
     else
+        echo "Fasta name	Percent identities	Mismatches	Gaps	Alignment length	Query length	e Value	BitScore	Hit accession id	Taxonomic ids	Hit description" > "$txtOut"
         echo -n "Running BLAST..."
-         $blastn -query $saveToo/$fileName".txt" -db $blastdb -dust no -outfmt "6 qseqid pident mismatch gapopen length qlen evalue bitscore sacc stitle" -num_alignments 20 -num_threads 3 >> "$txtOut"
+        $blastn -query $saveToo/$fileName".txt" -db $blastdb -dust no -outfmt "6 qseqid pident mismatch gapopen length qlen evalue bitscore sacc staxids stitle" -max_target_seqs 20 -num_threads 3 >> "$txtOut"
         echo " done"
     fi
 

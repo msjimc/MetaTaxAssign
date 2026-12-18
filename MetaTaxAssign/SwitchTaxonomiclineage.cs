@@ -67,7 +67,7 @@ namespace MetaTaxAssign
                         if (fields.ContainsKey(name) == true)
                         {
                             string newData = fields[name];
-                            if (newData == "No infomation")
+                            if (newData == "No information")
                             { datum.Add(name + ": not found"); }
                             else
                             {
@@ -93,7 +93,7 @@ namespace MetaTaxAssign
                                 string originalName = name;
                                 name = bits[0];
                                 string newData = fields[name];
-                                if (newData == "No infomation")
+                                if (newData == "No information")
                                 { datum.Add(name + ": not found"); }
                                 else
                                 {

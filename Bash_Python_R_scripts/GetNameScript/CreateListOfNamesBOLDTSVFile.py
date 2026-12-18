@@ -1,0 +1,53 @@
+
+import sys
+
+def IndexOfTitle(title, titles):
+    if title in titles:
+        return titles.index(title)
+    else:
+        return -1
+
+print(sys.argv[1])
+print(sys.argv[2])
+
+if len(sys.argv) != 3:
+    print("Usage:  Enter two files: BOLD*.tsv BOLD*_string.txt")
+    print("The first file should be the file downloaded from the BOLD website and")
+    print("the second is file is a new the taxonomic data is saved too")
+    sys.exit(1)
+
+try:
+    boldFilepath = sys.argv[1]
+    boldFile = open(boldFilepath, "r", encoding="utf-8") 
+except Exception as ex:
+    print("Could not open file: " + boldFilepath)
+    sys.exit(1)
+
+try:
+    outputFile = sys.argv[2]
+    output = open(outputFile,"w", encoding="utf-8")  
+except Exception as ex:
+    print("Could not open/create file: " + outputFile) 
+    sys.exit(1)
+
+line = boldFile.readline().lower()
+headers = line.split("\t")
+index2 = IndexOfTitle("species", headers)
+
+taxDict = {}
+for line in boldFile:
+    taxString = ""
+    items = line.rstrip().split("\t")
+    
+    if len(items) > index2:
+        key = items[index2]
+        if (key in taxDict) == False:            
+            taxString += key
+            taxDict[key] = taxString
+            output.write(taxString + "\n")
+
+
+output.close()
+boldFile.close()
+        
+

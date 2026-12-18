@@ -22,8 +22,9 @@ namespace MetaTaxAssign
         private bool reverseOrder = false;
         private bool ignoreNones;
         private bool removeNCBIClassifier = false;
+        private bool textIsName = true;
 
-        public fieldsToSearch(char First, bool SecondPresent, char Second, bool FirstFromEnd, int FirstFirstIndex, int FirstSecondIndex, bool SecondFromEnd, int SecondFirstIndex, int SecondSecondIndex, int ItemsCount, bool CombinetwoFields, bool ReverseOrder, bool IgnoreNones, bool RemoveNCBIClassifier)
+        public fieldsToSearch(char First, bool SecondPresent, char Second, bool FirstFromEnd, int FirstFirstIndex, int FirstSecondIndex, bool SecondFromEnd, int SecondFirstIndex, int SecondSecondIndex, int ItemsCount, bool CombinetwoFields, bool ReverseOrder, bool IgnoreNones, bool RemoveNCBIClassifier, bool TextIsName)
         {
             first = First;
             secondPresent = SecondPresent;
@@ -39,6 +40,7 @@ namespace MetaTaxAssign
             reverseOrder = ReverseOrder;
             ignoreNones = IgnoreNones;
             removeNCBIClassifier = RemoveNCBIClassifier;
+            textIsName = TextIsName;
         }
 
         public int ItemsCount { get { return itemsCount; } }
@@ -186,5 +188,8 @@ namespace MetaTaxAssign
 
         public char FirstDelimitor
         { get { return first; } }
+
+        public bool IsTextName
+        { get { return textIsName; } }
     }
 }

@@ -110,10 +110,10 @@
             this.label9.AutoSize = true;
             this.label9.Location = new System.Drawing.Point(6, 49);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(405, 13);
+            this.label9.Size = new System.Drawing.Size(420, 13);
             this.label9.TabIndex = 3;
-            this.label9.Text = "To get list of species names in ANNOTATED BLAST hit file press the \'Names\' button" +
-    "";
+            this.label9.Text = "To get list of species names in an ANNOTATED BLAST hit file press the \'Names\' but" +
+    "ton";
             // 
             // btnFilterBlastHitsFile
             // 

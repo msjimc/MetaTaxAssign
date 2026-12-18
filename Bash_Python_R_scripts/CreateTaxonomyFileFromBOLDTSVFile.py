@@ -7,7 +7,7 @@ def IndexOfTitle(title, titles):
     else:
         return -1
 
-if len(sys.argv) != 2:
+if len(sys.argv) != 3:
     print("Usage:  Enter two files: BOLD*.tsv BOLD*_string.txt")
     print("The first file should be the file downloaded from the BOLD website and")
     print("the second is file is a new the taxonomic data is saved too")
